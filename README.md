@@ -68,9 +68,22 @@ This tool makes that check one command instead of a spreadsheet.
 python3 -m unittest test_profit
 ```
 
+## Also in this repo: momo-helper
+
+[`momo-helper/`](momo-helper/) is a separate, actively maintained
+project: an Android accessibility service plus an MQTT relay that lets a
+cloud AI assistant operate the Momo app on a real phone — listing nearby
+people, opening chats, sending messages, and reading conversations back
+via on-device OCR. It includes lock-screen unlock via Shizuku, a daily
+new-greeting rate limiter, diagnostic logging, and a small Python CLI
+(`momo_cmd.py`) for driving it. See
+[`momo-helper/README.md`](momo-helper/README.md) for architecture and
+setup.
+
 ## Roadmap
 
 - Built-in remote-region shipping presets (Xinjiang, Tibet, Inner Mongolia…)
+- momo-helper: harden phone-to-relay reconnection and OCR accuracy
 
 ## License
 
