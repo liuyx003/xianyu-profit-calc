@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">陌陌助手</string>
+    <string name="accessibility_description">陌陌助手用无障碍服务帮你在陌陌里读聊天消息、替你打字回复。只对陌陌生效，不读取其他应用，不碰密码和支付界面。</string>
+</resources>

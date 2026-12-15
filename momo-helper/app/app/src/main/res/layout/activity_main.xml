@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="状态：未启动"
+            android:textSize="15sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="服务器设置（装机时由 Muse 告诉你填什么）"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/etBroker"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Broker，例如 broker.emqx.io:8084"
+            android:inputType="textNoSuggestions" />
+
+        <EditText
+            android:id="@+id/etTopic"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="主题前缀（32 位字符）"
+            android:inputType="textNoSuggestions" />
+
+        <EditText
+            android:id="@+id/etToken"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Token（服务器密码）"
+            android:inputType="textNoSuggestions|textPassword" />
+
+        <Button
+            android:id="@+id/btnSave"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="保存设置并启动后台服务" />
+
+        <Button
+            android:id="@+id/btnStop"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="停止后台服务" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="权限（都要手动开，缺一个就用不了）"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnA11y"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="1. 开无障碍服务（设置 → 无障碍 → 陌陌助手）" />
+
+        <Button
+            android:id="@+id/btnNotif"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="2. 开通知读取权限（设置 → 通知 → 陌陌助手）" />
+
+        <Button
+            android:id="@+id/btnBattery"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="3. 忽略电池优化（不然会被系统杀掉）" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="注意：从文件安装的应用，Android 13+ 会先拦住无障碍权限。要先去 设置 → 应用 → 陌陌助手 → 右上角三个点 → 允许受限设置，之后才能开无障碍。另：设置 → 电池 → 后台使用限制 → 永不休眠的应用里加上陌陌助手，三星才不会三天后把它休眠。" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="锁屏自动解锁（1.0.42：锁着也能聊）"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="先装 Shizuku（在 Shizuku 里开无线调试、配对一次、点启动），再在这里输锁屏 PIN。PIN 加密只存本机，解锁时才输进系统锁屏，不会发到任何地方；失败 3 次就停，等你重存 PIN 再开。重启手机后 Shizuku 要自己再启动（13.6.0+ 在可信 Wi-Fi 上会自启）。" />
+
+        <EditText
+            android:id="@+id/etLockPin"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="锁屏 PIN（4-16 位数字）"
+            android:inputType="numberPassword" />
+
+        <Button
+            android:id="@+id/btnSavePin"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="保存锁屏 PIN" />
+
+        <Button
+            android:id="@+id/btnClearPin"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="清除 PIN，关闭自动解锁" />
+
+        <Button
+            android:id="@+id/btnShizukuPerm"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="授权 Shizuku（解锁用）" />
+
+        <Button
+            android:id="@+id/btnDump"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Dump 当前陌陌界面树（先打开陌陌进一个聊天再点）" />
+
+        <Button
+            android:id="@+id/btnCopy"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="复制状态信息" />
+
+        <TextView
+            android:id="@+id/tvLog"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="日志："
+            android:textSize="13sp" />
+    </LinearLayout>
+</ScrollView>
