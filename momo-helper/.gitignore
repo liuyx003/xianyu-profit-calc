@@ -1,9 +1,0 @@
-token.txt
-topic.txt
-server/data/
-*.keystore
-*.apk
-*.log
-__pycache__/
-build/
-build-manual/
