@@ -25,10 +25,13 @@ def check_row(name: str, price: float, cost: float, shipping: float) -> str:
     return f"{label}profit: {result:.2f} CNY{flag}"
 
 
-def run_batch(path: str) -> int:
+def run_batch(path: str, sort: bool = False, out_path: str = None) -> int:
     """Check a CSV of candidate listings: name,price,cost,shipping.
 
     The name column is optional. Prints one line per row plus a summary.
+    With sort=True, rows print most-profitable first. With out_path,
+    results are also written to that CSV with profit, verdict and the
+    minimum break-even price for each row.
     Returns 0 when every row is profitable, 1 when any row loses money.
     """
     rows = []
@@ -43,11 +46,36 @@ def run_batch(path: str) -> int:
                 )
             )
 
+    checked = [
+        (name, price, cost, shipping, profit(price, cost, shipping))
+        for name, price, cost, shipping in rows
+    ]
+    if sort:
+        checked.sort(key=lambda r: r[4], reverse=True)
+
     results = []
-    for name, price, cost, shipping in rows:
-        result = profit(price, cost, shipping)
+    for name, price, cost, shipping, result in checked:
         results.append((name, result))
         print(check_row(name, price, cost, shipping))
+
+    if out_path:
+        with open(out_path, "w", newline="", encoding="utf-8") as f:
+            writer = csv.writer(f)
+            writer.writerow(
+                ["name", "price", "cost", "shipping", "profit", "verdict", "min_price"]
+            )
+            for name, price, cost, shipping, result in checked:
+                writer.writerow(
+                    [
+                        name,
+                        f"{price:.2f}",
+                        f"{cost:.2f}",
+                        f"{shipping:.2f}",
+                        f"{result:.2f}",
+                        "loss" if result < 0 else "profitable",
+                        f"{min_price(cost, shipping):.2f}",
+                    ]
+                )
 
     losses = [r for r in results if r[1] < 0]
     print(
@@ -78,10 +106,20 @@ def main(argv=None) -> int:
         metavar="FILE",
         help="batch-check candidate listings from a CSV (name,price,cost,shipping)",
     )
+    p.add_argument(
+        "--sort",
+        action="store_true",
+        help="with --csv: print rows most-profitable first",
+    )
+    p.add_argument(
+        "--out",
+        metavar="FILE",
+        help="with --csv: also write results (profit, verdict, min_price) to this CSV",
+    )
     a = p.parse_args(argv)
 
     if a.csv:
-        return run_batch(a.csv)
+        return run_batch(a.csv, sort=a.sort, out_path=a.out)
 
     if a.cost is None or a.shipping is None:
         p.error("--cost and --shipping are required (or use --csv)")

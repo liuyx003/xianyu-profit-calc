@@ -1,16 +1,17 @@
 # Changelog
 
+## v0.3.0 - 2026-12-29
+
+- Batch mode: `--sort` prints candidate listings most-profitable first.
+- Batch mode: `--out FILE` writes results to a CSV with profit, verdict
+  (profitable/loss) and each row's minimum break-even price.
+- 12 tests passing; single-listing and plain batch output unchanged.
+
 ## v0.2.0 - 2026-12-15
 
-- Batch mode: check a CSV of candidate listings in one run
-  (`--csv`), with per-listing profit, a profitable/losing summary,
-  best and worst picks, and exit code 1 when any listing loses money.
-- Minimum viable price: given cost and shipping, print the lowest
-  listing price that breaks even; `--target-profit` adds a target
-  margin.
-- Example `candidates.csv` included.
-- Tests expanded to 10 (function and CLI), all passing.
-- Single-listing usage and output unchanged.
+- Batch CSV mode with profit summary and loss flagging.
+- Minimum viable price calculation with optional target profit.
+- 10 tests passing; single-listing usage unchanged.
 
 ## v0.1.0 - 2026-12-14
 

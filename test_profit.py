@@ -94,6 +94,47 @@ class TestBatchCsv(unittest.TestCase):
         self.assertIn("summary: 3 listings, 2 profitable, 1 losing money", out)
         self.assertIn("worst: phone case (Xinjiang) -11.29 CNY", out)
 
+    def write_csv(self, csv_text):
+        with tempfile.NamedTemporaryFile(
+            "w", suffix=".csv", delete=False, encoding="utf-8"
+        ) as f:
+            f.write(csv_text)
+            return f.name
+
+    def test_batch_sort_most_profitable_first(self):
+        path = self.write_csv(
+            "name,price,cost,shipping\n"
+            "cable,9.9,3.5,3.0\n"
+            "phone case (Xinjiang),15.8,9.0,18.0\n"
+            "phone case,15.8,9.0,4.0\n"
+        )
+        proc = subprocess.run(
+            [sys.executable, str(HERE / "profit.py"), "--csv", path, "--sort"],
+            capture_output=True,
+            text=True,
+        )
+        lines = proc.stdout.strip().splitlines()
+        self.assertTrue(lines[0].startswith("cable:"))
+        self.assertTrue(lines[2].startswith("phone case (Xinjiang):"))
+
+    def test_batch_out_writes_results_csv(self):
+        path = self.write_csv(
+            "name,price,cost,shipping\n"
+            "phone case,15.8,9.0,4.0\n"
+            "phone case (Xinjiang),15.8,9.0,18.0\n"
+        )
+        with tempfile.NamedTemporaryFile(suffix=".csv", delete=False) as f:
+            out_path = f.name
+        subprocess.run(
+            [sys.executable, str(HERE / "profit.py"), "--csv", path, "--out", out_path],
+            capture_output=True,
+            text=True,
+        )
+        text = Path(out_path).read_text(encoding="utf-8")
+        self.assertIn("name,price,cost,shipping,profit,verdict,min_price", text)
+        self.assertIn("phone case,15.80,9.00,4.00,2.71,profitable,13.08", text)
+        self.assertIn("phone case (Xinjiang),15.80,9.00,18.00,-11.29,loss,27.16", text)
+
 
 if __name__ == "__main__":
     unittest.main()
